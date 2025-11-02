@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Samaa Prayer Times</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>🕌 Samaa — سماء</h1>
+    <div class="card">
+        <label for="city">City:</label>
+        <select id="city">
+            <option value="Mecca,Saudi Arabia">Mecca, Saudi Arabia</option>
+            <option value="Medina,Saudi Arabia">Medina, Saudi Arabia</option>
+            <option value="Dubai,UAE">Dubai, UAE</option>
+            <option value="Istanbul,Turkey">Istanbul, Turkey</option>
+            <option value="London,UK">London, UK</option>
+            <option value="custom">Set Custom Times</option>
+        </select>
+        <div id="customTimes" class="custom-times hidden">
+            <label for="fajr">Fajr:</label>
+            <input type="time" id="fajr">
+            <label for="dhuhr">Dhuhr:</label>
+            <input type="time" id="dhuhr">
+            <label for="asr">Asr:</label>
+            <input type="time" id="asr">
+            <label for="maghrib">Maghrib:</label>
+            <input type="time" id="maghrib">
+            <label for="isha">Isha:</label>
+            <input type="time" id="isha">
+        </div>
+    </div>
+    <div class="card next-prayer">
+        <h3>Next Prayer</h3>
+        <div id="nextPrayerInfo">
+            <span id="nextPrayerName">-</span>
+            <span id="nextPrayerTime">--:--</span>
+        </div>
+        <div id="countdown" class="countdown">in -- minutes</div>
+    </div>
+    <div class="prayer-times card">
+        <h3>Today's Prayers</h3>
+        <div id="prayerTimesList"></div>
+    </div>
+    <button id="setReminder" class="button">Set Reminder</button>
+    <div class="notification-test">
+        <button id="testNotification" class="button secondary">🔔 Send Test Notification</button>
+    </div>
+    <div class="settings">
+        <label class="switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+        </label>
+        <span>Dark Mode</span>
+    </div>
+    <script src="popup.js" type="module"></script>
+</body>
+</html>
