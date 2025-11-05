@@ -1,91 +1,361 @@
-.prayer-time span:first-child {
-    font-weight: 600;
-    color: #e0cfff;
-    letter-spacing: 0.5px;
-}
-input[type="time"], input[type="number"], select {
-    background: var(--input-bg);
-    color: var(--text-light);
-    border: 1px solid var(--input-border);
-    border-radius: 8px;
-    font-family: 'Poppins', sans-serif;
-    margin-bottom: 1rem;
-    padding: 8px 12px;
-    outline: none;
-    box-shadow: none;
-}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
 :root {
-    --primary-color: #a259ff;
-    --secondary-color: #4a0072;
-    --bg-gradient-start: #0a0020;
-    --bg-gradient-end: #7c4dff;
-    --card-gradient: linear-gradient(135deg, rgba(124,77,255,0.18), rgba(10,0,32,0.12));
-    --text-light: #f3eaff;
-    --text-muted: #cfc6ff;
-    --input-bg: rgba(124,77,255,0.10);
-    --input-border: rgba(124,77,255,0.18);
-    --card-shadow: 0 6px 18px rgba(124,77,255,0.18);
-    --button-shadow: 0 6px 18px rgba(124,77,255,0.18);
+    --bg-primary: #0D0D0D;
+    --bg-secondary: #1A1A1A;
+    --gradient-primary: linear-gradient(135deg, #7B2FF7 0%, #F107A3 100%);
+    --gradient-secondary: linear-gradient(135deg, rgba(123,47,247,0.2) 0%, rgba(241,7,163,0.2) 100%);
+    --gradient-subtle: linear-gradient(135deg, rgba(123,47,247,0.05) 0%, rgba(241,7,163,0.05) 100%);
+    --text-primary: #FFFFFF;
+    --text-secondary: #B8B8B8;
+    --text-accent: #E0CFFF;
+    --glow-color: #9D4EDD;
+    --card-bg: rgba(26, 26, 26, 0.8);
+    --input-bg: rgba(26, 26, 26, 0.6);
+    --border-color: rgba(123, 47, 247, 0.2);
+    --shadow-glow: 0 4px 20px rgba(157, 78, 221, 0.15);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-button: 0 8px 25px rgba(123, 47, 247, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
+    width: 280px;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    position: relative;
     margin: 0;
-    padding: 20px;
-    font-family: system-ui, -apple-system, sans-serif;
-    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
-    background-attachment: fixed;
-    color: var(--text-light);
-    min-width: 300px;
-    transition: background 0.3s, color 0.3s;
+    padding: 0;
 }
 
-h1, h2 {
-    margin-top: 0;
-    color: var(--text-light);
+/* Animated gradient background */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-secondary);
+    opacity: 0.6;
+    z-index: -1;
+    animation: subtleGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes subtleGlow {
+    0% { opacity: 0.4; }
+    100% { opacity: 0.8; }
+}
+
+/* Header */
+h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: center;
+    margin: 24px 0 28px 0;
+    letter-spacing: -0.02em;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 4px 20px rgba(123, 47, 247, 0.3);
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 0 16px 18px 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.card:hover {
+    border-color: rgba(157, 78, 221, 0.4);
+    box-shadow: var(--shadow-glow), var(--shadow-card);
+    transform: translateY(-2px);
+}
+
+/* Prayer times */
+.prayer-times h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    text-align: center;
+    letter-spacing: 0.02em;
+}
+
+.prayer-time {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(123, 47, 247, 0.1);
+    transition: all 0.3s ease;
+}
+
+.prayer-time:last-child {
+    border-bottom: none;
+}
+
+.prayer-time:hover {
+    padding-left: 8px;
+    background: var(--gradient-subtle);
+    border-radius: 8px;
+    border-bottom: 1px solid rgba(157, 78, 221, 0.2);
+}
+
+.prayer-time span:first-child {
+    font-weight: 600;
+    color: var(--text-accent);
+    font-size: 15px;
+    letter-spacing: 0.02em;
+}
+
+.prayer-time span:last-child {
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-family: 'Inter', monospace;
+}
+
+/* Inputs */
+input[type="time"], 
+input[type="number"], 
+select {
+    background: var(--input-bg);
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 14px 16px;
+    width: 100%;
+    margin-bottom: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input[type="time"]:focus,
+input[type="number"]:focus,
+select:focus {
+    border-color: var(--glow-color);
+    box-shadow: 0 0 0 3px rgba(157, 78, 221, 0.2);
+    background: rgba(157, 78, 221, 0.05);
+}
+
+input[type="time"]:hover,
+input[type="number"]:hover,
+select:hover {
+    border-color: rgba(157, 78, 221, 0.4);
+}
+
+/* Gradient Buttons */
+.button {
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: 12px;
+    color: #FFFFFF;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 16px 20px;
+    width: calc(100% - 32px);
+    margin: 0 16px 14px 16px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-button);
+    position: relative;
+    overflow: hidden;
+}
+
+.button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.button:hover::before {
+    left: 100%;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(123, 47, 247, 0.4);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+
+.button.secondary {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-card);
+}
+
+.button.secondary:hover {
+    background: var(--gradient-subtle);
+    border-color: var(--glow-color);
+    color: var(--text-accent);
+}
+
+/* Next prayer section */
+.next-prayer {
+    text-align: center;
+}
+
+.next-prayer h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+}
+
+#nextPrayerInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0;
+}
+
+#nextPrayerName {
+    font-size: 18px;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+#nextPrayerTime {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-family: 'Inter', monospace;
+}
+
+.countdown {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    opacity: 0.8;
+}
+
+/* Settings toggle */
+.settings {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    transition: 0.3s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+input:checked + .slider {
+    background: var(--gradient-primary);
+    border-color: transparent;
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Hidden elements */
+.hidden {
+    display: none !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
 }
 
 .card {
-    background: var(--card-gradient);
-    padding: 15px;
-    border-radius: 12px;
-    margin: 1rem 0;
-    box-shadow: var(--card-shadow);
+    animation: fadeIn 0.5s ease-out;
 }
 
-button {
-    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-    color: white;
-    border: none;
-    padding: 12px;
-    border-radius: 8px;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    cursor: pointer;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
-    box-shadow: var(--button-shadow);
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
-    box-shadow: var(--button-shadow);
-    width: 100%;
-    transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(101,31,255,0.25);
-    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
 }
 
-button:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(101,31,255,0.25);
-    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
 }
-    background: var(--input-bg);
-    color: var(--text-light);
-    border: 1px solid var(--input-border);
-    border-radius: 8px;
-    font-family: 'Poppins', sans-serif;
-    margin-bottom: 1rem;
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+::-webkit-scrollbar-thumb {
+    background: var(--glow-color);
+    border-radius: 3px;
 }

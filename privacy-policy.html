@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Samaa (سماء) Prayer Times</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #7B2FF7 0%, #F107A3 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #7B2FF7;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            text-align: center;
+        }
+
+        .app-name {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+
+        .last-updated {
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        h2 {
+            color: #F107A3;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #F107A3;
+            padding-bottom: 5px;
+        }
+
+        p, li {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #7B2FF7 0%, #F107A3 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .contact {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        strong {
+            color: #7B2FF7;
+        }
+
+        a {
+            color: #F107A3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Privacy Policy</h1>
+        <div class="app-name">Samaa (سماء) Prayer Times Extension</div>
+        <div class="last-updated">Last Updated: November 5, 2025</div>
+
+        <div class="highlight">
+            <strong>Quick Summary:</strong> Samaa Prayer Times respects your privacy. We do not collect, store, or share any personal information. All your preferences are stored locally on your device only.
+        </div>
+
+        <h2>1. Introduction</h2>
+        <p>
+            Welcome to Samaa (سماء) Prayer Times ("we," "our," or "the extension"). This Privacy Policy explains how we handle information in connection with our Chrome extension that provides Islamic prayer times and Azan notifications.
+        </p>
+
+        <h2>2. Information We Do NOT Collect</h2>
+        <p>Samaa Prayer Times is designed with privacy as a top priority. We want to be clear about what we <strong>DO NOT</strong> collect:</p>
+        <ul>
+            <li>❌ We do not collect any personally identifiable information</li>
+            <li>❌ We do not collect your name, email address, or contact information</li>
+            <li>❌ We do not track your browsing history</li>
+            <li>❌ We do not collect your location data</li>
+            <li>❌ We do not use cookies or tracking technologies</li>
+            <li>❌ We do not collect analytics or usage statistics</li>
+            <li>❌ We do not share any data with third parties</li>
+        </ul>
+
+        <h2>3. Local Data Storage</h2>
+        <p>
+            The extension stores the following information <strong>locally on your device only</strong> using Chrome's storage API:
+        </p>
+        <ul>
+            <li><strong>Selected City:</strong> The city you choose for prayer time calculations</li>
+            <li><strong>Prayer Time Preferences:</strong> Your notification and reminder settings</li>
+            <li><strong>Theme Preferences:</strong> Your display theme choices (dark/light mode)</li>
+        </ul>
+        <p>
+            <strong>Important:</strong> This data never leaves your device. It is stored locally using Chrome's built-in storage and is never transmitted to our servers or any third party.
+        </p>
+
+        <h2>4. Third-Party API Usage</h2>
+        <p>
+            To calculate accurate prayer times, the extension uses the <strong>AlAdhan API</strong> (https://api.aladhan.com), a free public Islamic prayer times service.
+        </p>
+        <ul>
+            <li><strong>What is sent:</strong> Only your selected city name to calculate prayer times</li>
+            <li><strong>What is NOT sent:</strong> No personal information, location data, or browsing history</li>
+            <li><strong>AlAdhan Privacy:</strong> AlAdhan does not collect or store personal data. For more information, visit: <a href="https://aladhan.com/privacy-policy" target="_blank">https://aladhan.com/privacy-policy</a></li>
+        </ul>
+
+        <h2>5. Permissions Explanation</h2>
+        <p>The extension requests the following Chrome permissions, and here's why:</p>
+        <ul>
+            <li><strong>storage:</strong> To save your city selection and preferences locally on your device</li>
+            <li><strong>alarms:</strong> To schedule prayer time notifications at the correct times</li>
+            <li><strong>notifications:</strong> To display prayer time reminders when it's time to pray</li>
+            <li><strong>offscreen:</strong> To play Azan (call to prayer) audio in compliance with Chrome's security policies</li>
+            <li><strong>https://api.aladhan.com/*:</strong> To fetch prayer times from the AlAdhan API</li>
+        </ul>
+
+        <h2>6. Data Security</h2>
+        <p>
+            Since all data is stored locally on your device and we do not collect or transmit any personal information, there is minimal security risk. Your data remains under your control at all times.
+        </p>
+
+        <h2>7. Children's Privacy</h2>
+        <p>
+            Our extension does not collect any information from anyone, including children under the age of 13. The extension is safe for all ages.
+        </p>
+
+        <h2>8. Changes to This Privacy Policy</h2>
+        <p>
+            We may update this Privacy Policy from time to time. We will notify users of any changes by updating the "Last Updated" date at the top of this policy. Continued use of the extension after changes constitutes acceptance of the updated policy.
+        </p>
+
+        <h2>9. Your Rights</h2>
+        <p>Since we do not collect any personal data, there is no data to access, modify, or delete from our end. You have full control over your local data:</p>
+        <ul>
+            <li><strong>View your data:</strong> Open the extension popup to see your saved city and preferences</li>
+            <li><strong>Delete your data:</strong> Uninstall the extension to remove all locally stored data</li>
+            <li><strong>Reset your data:</strong> Change your settings in the extension popup at any time</li>
+        </ul>
+
+        <h2>10. Compliance</h2>
+        <p>This extension complies with:</p>
+        <ul>
+            <li>Chrome Web Store Developer Program Policies</li>
+            <li>GDPR (General Data Protection Regulation) - No personal data is collected</li>
+            <li>CCPA (California Consumer Privacy Act) - No personal data is sold or shared</li>
+        </ul>
+
+        <h2>11. No Data Sale or Transfer</h2>
+        <div class="highlight">
+            <p><strong>We certify that:</strong></p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>✓ We do not sell or transfer user data to third parties</li>
+                <li>✓ We do not use or transfer user data for purposes unrelated to the extension's single purpose</li>
+                <li>✓ We do not use or transfer user data to determine creditworthiness or for lending purposes</li>
+            </ul>
+        </div>
+
+        <h2>12. Contact Information</h2>
+        <div class="contact">
+            <p>If you have any questions or concerns about this Privacy Policy or the extension, please contact us:</p>
+            <p>
+                <strong>Developer:</strong> Samaa Extension Team<br>
+                <strong>GitHub:</strong> <a href="https://github.com/su92-bsdsm-f24-038-hub/samaa-extension" target="_blank">https://github.com/su92-bsdsm-f24-038-hub/samaa-extension</a>
+            </p>
+        </div>
+
+        <div style="margin-top: 40px; text-align: center; color: #999; font-size: 0.9em;">
+            <p>🕌 Samaa (سماء) - Prayer Times Extension</p>
+            <p>Making it easier to stay connected with your prayers</p>
+        </div>
+    </div>
+</body>
+</html>
